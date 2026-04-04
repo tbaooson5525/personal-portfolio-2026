@@ -1,26 +1,297 @@
 @import "tailwindcss";
 
+/* @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap"); */
+
+@theme {
+  /* ── Colors → sinh bg-*, text-*, border-* ── */
+  --color-bg: rgb(15, 15, 15);
+  --color-border: rgb(26, 26, 26);
+  --color-white: rgb(255, 255, 255);
+
+  /* ── Spacing → sinh py-*, px-*, pt-*, gap-*, ... ── */
+  --spacing-section-y: 80px;
+  --spacing-section-x: clamp(20px, 4vw, 40px);;
+  --spacing-page-top: 160px;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* ── Framer Portfolio Design Tokens ── */
+  --text-primary: rgb(255, 255, 255);
+  --text-secondary: rgb(166, 166, 166);
+  --font-body: "Inter", sans-serif;
+
+  /* ── Framer Typography Scale ── */
+  --heading-1-size: clamp(48px, 6vw, 72px);
+  --heading-2-size: clamp(32px, 4vw, 48px);
+  --heading-3-size: 18px;
+  --big-text-size: clamp(64px, 10vw, 132px);
+  --body-size: 18px;
+  --body-uppercase-size: 16px;
+  --logo-size: 15px;
+
+  /* ── Framer Letter Spacing ── */
+  --letter-spacing-tight: -0.06em;
+  --letter-spacing-body: -0.04em;
+
+  /* ── Framer Line Heights ── */
+  --line-height-heading: 100%;
+  --line-height-body: 120%;
+
+  /* ── shadcn / misc variables ── */
+  --background: 0 0% 100%;
+  --foreground: 222.2 84% 4.9%;
+  --input: 214.3 31.8% 91.4%;
+  --ring: 222.2 84% 4.9%;
+  --radius: 0.5rem;
+  --primary: 222.2 47.4% 11.2%;
+  --primary-foreground: 210 40% 98%;
+  --muted: 210 40% 96.1%;
+  --muted-foreground: 215.4 16.3% 46.9%;
+  --codebg: #f1f1f1f0;
+  --primary-base: #fcfcfc;
+  --accent: 210 40% 96.1%;
+  --accent-foreground: 222.2 47.4% 11.2%;
+
+  --ch-0: light;
+  --ch-1: #6e7781;
+  --ch-2: #0550ae;
+  --ch-3: #953800;
+  --ch-4: #24292f;
+  --ch-5: #8250df;
+  --ch-6: #116329;
+  --ch-7: #cf222e;
+  --ch-8: #0a3069;
+  --ch-9: #82071e;
+  --ch-10: #f6f8fa;
+  --ch-11: #ffebe9;
+  --ch-12: #dafbe1;
+  --ch-13: #ffd8b5;
+  --ch-14: #eaeef2;
+  --ch-15: #57606a;
+  --ch-16: #ffffff;
+  --ch-17: #eaeef280;
+  --ch-18: #fdff0033;
+  --ch-19: #1a85ff;
+  --ch-20: #add6ff;
+  --ch-21: #0969da;
+  --ch-22: #f8fafc;
+  --ch-23: #d1d5db;
+  --ch-24: #8c959f;
+  --ch-25: #afb8c133;
+  --ch-26: #ffffffe6;
+
+  /* Syntax Highlighting Colors (Light Mode) */
+  --token-null: #000000;
+  --token-operator: #000000;
+  --token-boolean: #000000;
+  --token-number: #000000;
+  --token-property: #fdcc59;
+  --token-tag: #f7801f;
+  --token-punctuation: #000000;
+  --token-template-string: #5bf8ee;
+  --token-script: #ffcb8b;
+  --token-selector: #c85e7c;
+  --token-attr-name: #b392f0;
+  --token-attr-value: #008422;
+  --token-function-variable: #b392f0;
+  --token-black: #000000;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.dark {
+  --background: 228 86% 5%;
+  --foreground: 210 40% 98%;
+  --primary: 210 40% 98%;
+  --primary-foreground: 222.2 47.4% 11.2%;
+  --input: 217.2 32.6% 17.5%;
+  --ring: 212.7 26.8% 83.9%;
+  --radius: 0.5rem;
+  --muted: 217.2 32.6% 17.5%;
+  --muted-foreground: 215 20.2% 65.1%;
+  --codebg: #030608;
+  --primary-base: #0a0a0a;
+
+  --accent: 217.2 32.6% 17.5%;
+  --accent-foreground: 210 40% 98%;
+  --ch-0: dark;
+  --ch-1: #a1a1aa;
+  --ch-2: #7dd3fc;
+  --ch-3: #fb923c;
+  --ch-4: #cbd5e1;
+  --ch-5: #d8b4fe;
+  --ch-6: #86efac;
+  --ch-7: #f87171;
+  --ch-8: #93c5fd;
+  --ch-9: #fca5a5;
+  --ch-10: #eff6ff;
+  --ch-11: #450a0a;
+  --ch-12: #052e16;
+  --ch-13: #451a03;
+  --ch-14: #111827;
+  --ch-15: #a1a1aa;
+  --ch-16: #0a0a0a;
+  --ch-17: #6b72801a;
+  --ch-18: #ffffff0b;
+  --ch-19: #3b82f6;
+  --ch-20: #155e75;
+  --ch-21: #2563eb;
+  --ch-22: #171717;
+  --ch-23: #404040;
+  --ch-24: #6b7280;
+  --ch-25: #6b728066;
+  --ch-26: #171717e6;
+
+  /* Syntax Highlighting Colors (Dark Mode) */
+  --token-null: #ffffff;
+  --token-operator: #ffffff;
+  --token-boolean: #ffffff;
+  --token-number: #ffffff;
+  --token-property: #fdcc59;
+  --token-tag: #66befd;
+  --token-punctuation: #ffffff;
+  --token-template-string: #5bf8ee;
+  --token-script: #ffcb8b;
+  --token-selector: #c85e7c;
+  --token-attr-name: #b392f0;
+  --token-attr-value: #52b7ff;
+  --token-function-variable: #b392f0;
+  --token-black: #ffffff;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+ul,
+ol {
+  list-style: none;
+}
+button {
+  font-family: var(--font-body);
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(40, 40, 40);
+  border-radius: 2px;
+}
+
+.framer-K4KkS .framer-ouh0y8 {
+  padding-left: clamp(20px, 4vw, 40px) !important;
+  padding-right: clamp(20px, 4vw, 40px) !important;
+}
+
+@layer components {
+  .text-big {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: var(--big-text-size);
+    line-height: var(--line-height-heading);
+    letter-spacing: var(--letter-spacing-tight);
+    text-transform: uppercase;
+    color: var(--text-primary);
+    text-align: center;
+  }
+
+  .text-h1 {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: var(--heading-1-size);
+    line-height: var(--line-height-heading);
+    letter-spacing: var(--letter-spacing-tight);
+    text-transform: uppercase;
+    color: var(--text-primary);
+  }
+
+  .text-h2 {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: var(--heading-2-size);
+    line-height: var(--line-height-heading);
+    letter-spacing: var(--letter-spacing-tight);
+    text-transform: uppercase;
+    color: var(--text-primary);
+  }
+
+  .text-h3 {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: var(--heading-3-size);
+    line-height: var(--line-height-heading);
+    letter-spacing: var(--letter-spacing-tight);
+    text-transform: uppercase;
+    color: var(--text-primary);
+  }
+
+  .text-body {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: var(--body-size);
+    line-height: var(--line-height-body);
+    letter-spacing: var(--letter-spacing-body);
+    color: var(--text-primary);
+  }
+
+  .text-body-upper {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: var(--body-uppercase-size);
+    line-height: var(--line-height-body);
+    letter-spacing: var(--letter-spacing-body);
+    text-transform: uppercase;
+    color: var(--text-primary);
+  }
+
+  .text-logo {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: var(--logo-size);
+    line-height: var(--line-height-body);
+    letter-spacing: var(--letter-spacing-body);
+    text-transform: uppercase;
+    color: var(--text-primary);
+  }
+
+  .text-nav-mobile {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: var(--nav-mobile-size);
+    line-height: var(--line-height-body);
+    letter-spacing: var(--letter-spacing-tight);
+    text-transform: uppercase;
+    color: var(--text-primary);
+  }
+
+  .color-secondary {
+    color: var(--text-secondary);
+  }
+
+  .section-wrap {
+    width: 100%;
+    max-width: 1920px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 var(--spacing-section-x);
+    
+  }
 }
