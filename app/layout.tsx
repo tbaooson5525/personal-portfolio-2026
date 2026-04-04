@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import "@/components/framer/styles.css";
 
@@ -21,6 +22,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang='en' className={`${geistMono.variable} antialiased`}>
+      <Analytics />
       <body className='min-h-full'>{children}</body>
     </html>
   );

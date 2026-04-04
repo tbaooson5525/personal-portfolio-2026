@@ -10,6 +10,7 @@
     "framer": "unframer 2cba88ae69b53120 --outDir components/framer"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "clsx": "^2.1.1",
     "framer-motion": "^12.0.0",
     "next": "16.2.1",
