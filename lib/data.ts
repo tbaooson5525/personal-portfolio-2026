@@ -149,7 +149,7 @@ export const categories = ["All Works", "Branding", "Photography", "Motion"];
 
 export const archiveItems = Array.from({ length: 12 }, (_, i) => ({
   id: i + 1,
-  title: `Archive ${String(i + 1).padStart(2, "0")}`,
+  title: `${String(i + 1).padStart(2, "0")}`,
   imageId: (i + 1) * 7 + 10,
 }));
 

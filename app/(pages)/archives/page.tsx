@@ -3,11 +3,8 @@ import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { archiveItems, picsumUrl } from "@/lib/data";
 import ArchiveItem from "@/components/framer/archive-item-component";
-
-interface LightboxState {
-  open: boolean;
-  index: number;
-}
+import SectionTitle from "@/components/common/SectionTitle";
+import SectionWrapper from "@/components/common/SectionWrapper";
 
 export default function ArchivesPage() {
   const [lightbox, setLightbox] = useState({ open: false, index: 0 });
@@ -47,28 +44,29 @@ export default function ArchivesPage() {
   const current = archiveItems[index];
   return (
     <>
-      <section className='relative z-20 w-full bg-bg border-t border-border pt-page-top pb-section-y'>
-        <div className='section-wrap flex flex-col gap-5'>
-          {/* Title */}
-          <h1 className='text-h1'>The Archives</h1>
+      <SectionWrapper
+        className='border-t border-border pt-page-top pb-section-y'
+        innerClassName=' flex flex-col gap-5'
+      >
+        {/* Title */}
+        <SectionTitle text='The Archives' as='h1' />
 
-          <div className='grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-x-2.5 gap-y-15'>
-            {archiveItems.map((item, index) => (
-              <ArchiveItem.Responsive
-                key={item.id}
-                title={item.title}
-                image={{
-                  src: picsumUrl(item.imageId, 400, 500),
-                  alt: item.title,
-                }}
-                videoVisible={false}
-                imageOverlay={() => setLightbox({ open: true, index: index })}
-                className='w-full!'
-              />
-            ))}
-          </div>
+        <div className='grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-x-2.5 gap-y-15'>
+          {archiveItems.map((item, index) => (
+            <ArchiveItem.Responsive
+              key={item.id}
+              title={item.title}
+              image={{
+                src: picsumUrl(item.imageId, 400, 500),
+                alt: item.title,
+              }}
+              videoVisible={false}
+              imageOverlay={() => setLightbox({ open: true, index: index })}
+              className='w-full!'
+            />
+          ))}
         </div>
-      </section>
+      </SectionWrapper>
       {/* ── LIGHTBOX ── */}
       <AnimatePresence>
         {open && (

@@ -16,7 +16,10 @@ export default function PageLayout({
       <Navbar.Responsive className='fixed! top-0 z-50 bg-bg!' />
       <SmoothScroll.Responsive />
       <main className='w-full flex-1'>{children}</main>
-      <Footer.Responsive contactLinkVisible={true} />
+      <Footer.Responsive
+        contactLinkVisible={true}
+        className='px-5! md:px-10! py-15!'
+      />
     </div>
   );
 }
