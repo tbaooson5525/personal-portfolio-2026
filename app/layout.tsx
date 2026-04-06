@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { ViewTransitions } from "next-view-transitions";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import "@/components/framer/styles.css";
 
@@ -21,9 +23,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang='en' className={`${geistMono.variable} antialiased`}>
-      <Analytics />
-      <body className='min-h-full'>{children}</body>
-    </html>
+    <ViewTransitions>
+      <html lang='en' className={`${geistMono.variable} antialiased`}>
+        <body className='min-h-full'>
+          <Analytics />
+          {children}
+          <SpeedInsights />
+        </body>
+      </html>
+    </ViewTransitions>
   );
 }

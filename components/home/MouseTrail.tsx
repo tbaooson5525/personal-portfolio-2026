@@ -33,7 +33,6 @@ export default function ImageMouseTrail({
     const relativeY = y - containerRect.top;
     image.style.left = `${relativeX}px`;
     image.style.top = `${relativeY}px`;
-    console.log(refs.current[refs.current?.length - 1]);
 
     if (currentZIndexRef.current > 40) {
       currentZIndexRef.current = 1;
@@ -59,8 +58,6 @@ export default function ImageMouseTrail({
 
   const handleOnMove = (e) => {
     if (distanceFromLast(e.clientX, e.clientY) > window.innerWidth / distance) {
-      // console.log(e.clientX, e.clientY)
-
       const lead = refs.current[globalIndex % refs.current.length].current;
 
       const tail =

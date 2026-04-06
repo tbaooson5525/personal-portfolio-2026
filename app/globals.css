@@ -10,7 +10,7 @@
 
   /* ── Spacing → sinh py-*, px-*, pt-*, gap-*, ... ── */
   --spacing-section-y: 80px;
-  --spacing-section-x: clamp(20px, 4vw, 40px);;
+  --spacing-section-x: clamp(20px, 4vw, 40px);
   --spacing-page-top: 160px;
 }
 
@@ -292,6 +292,48 @@ button {
     margin-left: auto;
     margin-right: auto;
     padding: 0 var(--spacing-section-x);
-    
+  }
+}
+html:active-view-transition {
+  overflow: visible !important;
+}
+
+::view-transition-old(root) {
+  animation: page-fade-out 1.2s ease-in-out both;
+  z-index: 0;
+}
+::view-transition-new(root) {
+  animation: page-slide-up 1.2s cubic-bezier(0.8, 0.01, 0.41, 1) both;
+  z-index: 1;
+}
+
+@keyframes page-slide-up {
+  from {
+    transform: translateY(100vh);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes page-fade-out {
+  from {
+    opacity: 1;
+    filter: blur(0px);
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    filter: blur(6px);
+    transform: scale(0.97);
+  }
+}
+
+@keyframes page-slide-up {
+  from {
+    transform: translateY(100vh);
+  }
+  to {
+    transform: translateY(0);
   }
 }
