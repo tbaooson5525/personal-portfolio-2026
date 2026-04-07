@@ -1,12 +1,16 @@
 "use client";
 import { categories, picsumUrl, works } from "@/lib/data";
-import { useState } from "react";
+import { motion, useInView } from "framer-motion";
+import { useState, useRef } from "react";
 import Tab from "@/components/framer/tab";
 import WorkCard from "@/components/framer/work-card-component";
 import SectionTitle from "@/components/common/SectionTitle";
 import SectionWrapper from "@/components/common/SectionWrapper";
+import { INTRO_ANIMATION } from "@/lib/animation";
 
 export default function WorksPage() {
+  const ref = useRef<HTMLDivElement>(null);
+  const isInView = useInView(ref);
   const [activeTab, setActiveTab] = useState("All Works");
   const filtered = works.filter((w) =>
     activeTab === "All Works" ? true : w.category === activeTab.toLowerCase(),
@@ -32,20 +36,31 @@ export default function WorksPage() {
         ))}
       </div>
 
-      <div className='grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-5 gap-y-5 xl:gap-y-15'>
-        {filtered.map((work) => (
-          <WorkCard.Responsive
+      <div
+        ref={ref}
+        className='grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-5 gap-y-5 xl:gap-y-15 justify-items-stretch'
+      >
+        {filtered.map((work, i) => (
+          <motion.div
             key={work.slug}
-            title={work.title}
-            subtitle={work.subtitle}
-            subtitleVisible={true}
-            link={`/works/${work.slug}`}
-            thumbnailImage={{
-              src: picsumUrl(work.imageId, 800, 600),
-              alt: work.title,
-            }}
-            videoVisible={false}
-          />
+            initial={INTRO_ANIMATION.initial}
+            animate={
+              isInView ? INTRO_ANIMATION.animate : INTRO_ANIMATION.initial
+            }
+            transition={{ duration: 1.4, delay: 0.1 + i * 0.2 }}
+          >
+            <WorkCard.Responsive
+              title={work.title}
+              subtitle={work.subtitle}
+              subtitleVisible={true}
+              link={`/works/${work.slug}`}
+              thumbnailImage={{
+                src: picsumUrl(work.imageId, 800, 600),
+                alt: work.title,
+              }}
+              videoVisible={false}
+            />
+          </motion.div>
         ))}
       </div>
 

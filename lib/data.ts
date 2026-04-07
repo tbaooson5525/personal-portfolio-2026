@@ -153,6 +153,23 @@ export const archiveItems = Array.from({ length: 12 }, (_, i) => ({
   imageId: (i + 1) * 7 + 10,
 }));
 
+export const CONTACT = {
+  description:
+    "Let's create something meaningful together. I'd love to hear about your project, big or small.",
+  email: {
+    label: "tbaoson5525@gmail.com",
+    href: "mailto:tbaoson5525@gmail.com",
+  },
+  phone: { label: "+84 928 811 301", href: "tel:+84928811301" },
+  socials: [
+    { label: "Instagram", href: "https://www.instagram.com/t_baoson/" },
+    { label: "Facebook", href: "https://www.facebook.com/baoson.tran.399/" },
+    { label: "Linkedin", href: "https://www.linkedin.com/in/tbaoson/" },
+  ],
+  image:
+    "https://res.cloudinary.com/dqqi0rutq/image/upload/v1775568011/IMG_9220_trlqi4.jpg",
+};
+
 export const PICSUM_BASE = "https://picsum.photos/seed";
 export const picsumUrl = (seed: number | string, w: number, h: number) =>
   `${PICSUM_BASE}/${seed}/${w}/${h}`;

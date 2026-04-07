@@ -2,6 +2,7 @@
 import { picsumUrl, type Work } from "@/lib/data";
 import WorkCard from "@/components/framer/work-card-component";
 import UnderlineLink from "@/components/framer/underline-link";
+import SectionTitle from "../common/SectionTitle";
 
 export default function WorkDetail({
   work,
@@ -17,7 +18,7 @@ export default function WorkDetail({
         <div className='section-wrap flex flex-col gap-5'>
           {/* Title + Subtitle */}
           <div className='flex flex-col gap-2.5'>
-            <h1 className='text-h1'>{work.title}</h1>
+            <SectionTitle text={work.title} as='h1' />
             <p className='text-body text-(--text-secondary)'>{work.subtitle}</p>
           </div>
           {/* Featured Image */}

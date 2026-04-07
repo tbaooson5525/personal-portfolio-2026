@@ -1,18 +1,8 @@
 "use client";
+import { INTRO_ANIMATION } from "@/lib/animation";
 import { cn } from "@/lib/utils";
 import { useRef } from "react";
 import { motion, useInView } from "unframer";
-
-const INTRO_INITIAL = {
-  opacity: 0.001,
-  filter: "blur(10px)",
-  transform: "matrix(0.95, 0, 0, 0.95, 0, 10)",
-};
-const INTRO_ANIMATE = {
-  opacity: 1,
-  filter: "blur(0px)",
-  transform: "matrix(0.95, 0, 0, 0.95, 0, 10)",
-};
 
 export default function SectionTitle({
   text,
@@ -34,9 +24,9 @@ export default function SectionTitle({
       {words.map((word, i) => (
         <motion.span
           key={i}
-          initial={INTRO_INITIAL}
-          animate={inView ? INTRO_ANIMATE : INTRO_INITIAL}
-          transition={{ duration: 1.8, delay: 0.5 + i * 0.1 }}
+          initial={INTRO_ANIMATION.initial}
+          animate={inView ? INTRO_ANIMATION.animate : INTRO_ANIMATION.initial}
+          transition={{ duration: 1.8, delay: 0.2 + i * 0.1 }}
         >
           {word}
           {i < words.length - 1 && " "}

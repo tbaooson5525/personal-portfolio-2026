@@ -1,6 +1,10 @@
 import { picsumUrl } from "@/lib/data";
 import SectionTitle from "../common/SectionTitle";
 import SectionWrapper from "../common/SectionWrapper";
+import { INTRO_ANIMATION } from "@/lib/animation";
+import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
+
 type AboutItem =
   | {
       label: string;
@@ -61,39 +65,59 @@ function InfoRow({
 }
 
 export default function AboutSection() {
+  const ref = useRef<HTMLDivElement>(null);
+  const isInView = useInView(ref, { once: true });
+
   return (
     <SectionWrapper
       className='border-b border-border'
       innerClassName='flex justify-center'
     >
-      <div className='flex flex-wrap gap-10 justify-between items-start w-87.5 md:w-full'>
+      <div
+        ref={ref}
+        className='flex flex-wrap gap-10 justify-between items-start w-87.5 md:w-full'
+      >
         {/* Left */}
         <div className='flex-1 basis-100 w-full md:max-w-170 flex flex-col gap-10'>
           <SectionTitle text='About me' as='h2' />
 
-          {ABOUT_ITEMS.map((item) => (
-            <InfoRow key={item.label} label={item.label}>
-              {item.type === "text" ? (
-                item.content
-              ) : (
-                <div className='flex flex-col gap-0.5'>
-                  {item.content.map((line) => (
-                    <span key={line}>{line}</span>
-                  ))}
-                </div>
-              )}
-            </InfoRow>
+          {ABOUT_ITEMS.map((item, i) => (
+            <motion.div
+              initial={INTRO_ANIMATION.initial}
+              animate={
+                isInView ? INTRO_ANIMATION.animate : INTRO_ANIMATION.initial
+              }
+              transition={{ duration: 1.8, delay: 0.5 + i * 0.2 }}
+              key={item.label}
+            >
+              <InfoRow label={item.label}>
+                {item.type === "text" ? (
+                  item.content
+                ) : (
+                  <div className='flex flex-col gap-0.5'>
+                    {item.content.map((line) => (
+                      <span key={line}>{line}</span>
+                    ))}
+                  </div>
+                )}
+              </InfoRow>
+            </motion.div>
           ))}
         </div>
 
         {/* Right */}
-        <div className='md:flex-none md:basis-65 overflow-hidden'>
+        <motion.div
+          className='md:flex-none md:basis-65 overflow-hidden'
+          initial={INTRO_ANIMATION.initial}
+          animate={isInView ? INTRO_ANIMATION.animate : INTRO_ANIMATION.initial}
+          transition={{ duration: 1.8, delay: 1.3 }}
+        >
           <img
             src={picsumUrl("portrait-01", 400, 500)}
             alt='Bao Son Tran'
             className='w-full h-auto object-cover'
           />
-        </div>
+        </motion.div>
       </div>
     </SectionWrapper>
   );
