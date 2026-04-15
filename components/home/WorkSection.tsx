@@ -1,5 +1,5 @@
 "use client";
-import { picsumUrl, works } from "@/lib/data";
+import { picsumUrl, WORKS } from "@/lib/data";
 import SectionTitle from "../common/SectionTitle";
 import SectionWrapper from "../common/SectionWrapper";
 import UnderlineLink from "@/components/framer/underline-link";
@@ -11,7 +11,7 @@ import { INTRO_ANIMATION } from "@/lib/animation";
 export default function WorkSection() {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true });
-  const featuredWorks = works.slice(0, 4);
+  const featuredWorks = WORKS.slice(0, 4);
 
   return (
     <SectionWrapper className='border-t border-border'>
@@ -36,11 +36,11 @@ export default function WorkSection() {
           >
             <WorkCard.Responsive
               title={work.title}
-              subtitle={work.subtitle}
+              subtitle={work.description}
               subtitleVisible={true}
               link={`/works/${work.slug}`}
               thumbnailImage={{
-                src: picsumUrl(work.imageId, 800, 600),
+                src: work.images[0],
                 alt: work.title,
               }}
               videoVisible={false}

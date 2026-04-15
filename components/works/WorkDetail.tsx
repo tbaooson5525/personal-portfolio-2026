@@ -1,8 +1,8 @@
 "use client";
-import { picsumUrl, type Work } from "@/lib/data";
 import WorkCard from "@/components/framer/work-card-component";
 import UnderlineLink from "@/components/framer/underline-link";
 import SectionTitle from "../common/SectionTitle";
+import { Work } from "@/lib/data";
 
 export default function WorkDetail({
   work,
@@ -11,6 +11,7 @@ export default function WorkDetail({
   work: Work;
   nextWorks: Work[];
 }) {
+  console.log(work);
   return (
     <div className='w-full bg-bg'>
       {/* ── SECTION HERO ── */}
@@ -19,12 +20,14 @@ export default function WorkDetail({
           {/* Title + Subtitle */}
           <div className='flex flex-col gap-2.5'>
             <SectionTitle text={work.title} as='h1' />
-            <p className='text-body text-(--text-secondary)'>{work.subtitle}</p>
+            <p className='text-body text-(--text-secondary)'>
+              {work.description}
+            </p>
           </div>
           {/* Featured Image */}
           <div className='w-full overflow-hidden'>
             <img
-              src={picsumUrl(work.imageId, 1200, 800)}
+              src={work.images[0]}
               alt={work.title}
               className='w-full h-auto object-cover'
             />
@@ -43,7 +46,7 @@ export default function WorkDetail({
                   Services
                 </span>
                 <div className='flex flex-col gap-0.5'>
-                  {work.services.map((s) => (
+                  {work.techs.map((s) => (
                     <span key={s} className='text-body'>
                       {s}
                     </span>
@@ -76,11 +79,13 @@ export default function WorkDetail({
                 <span className='text-body-upper text-(--text-secondary)'>
                   Info
                 </span>
-                <p className='text-body max-w-135'>{work.desc}</p>
+                {work.responsibilities.map((s) => (
+                  <p className='text-body max-w-135'>{s}</p>
+                ))}
               </div>
               <UnderlineLink.Responsive
                 text='See live project'
-                link={work.url}
+                link={work.urls.length !== 0 ? work.urls[0].href : "/"}
               />
             </div>
           </div>
@@ -91,19 +96,19 @@ export default function WorkDetail({
       <section className='w-full md:pb-section-y'>
         <div className='section-wrap'>
           <div className='grid grid-cols-1 md:grid-cols-2 gap-2.5'>
-            {work.galleryIds.slice(0, 2).map((id) => (
+            {work.images.slice(0, 2).map((id) => (
               <div className='' key={id}>
                 <img
-                  src={picsumUrl(id, 800, 600)}
+                  src={work.images[0]}
                   alt={`${work.title} ${id}`}
                   className='w-full h-auto object-cover'
                 />
               </div>
             ))}
-            {work.galleryIds[2] && (
+            {work.images[0] && (
               <img
-                src={picsumUrl(work.galleryIds[2], 1200, 700)}
-                alt={`${work.title} ${work.galleryIds[2]}`}
+                src={work.images[0]}
+                alt={`${work.title} ${work.images[0]}`}
                 className='w-full h-auto object-cover md:col-span-2'
               />
             )}
@@ -133,11 +138,11 @@ export default function WorkDetail({
               <WorkCard.Responsive
                 key={w.slug}
                 title={w.title}
-                subtitle={w.subtitle}
+                subtitle={w.description}
                 subtitleVisible={true}
                 link={`/works/${w.slug}`}
                 thumbnailImage={{
-                  src: picsumUrl(w.imageId, 800, 600),
+                  src: w.images[0],
                   alt: w.title,
                 }}
                 videoVisible={false}

@@ -1,9 +1,9 @@
-import { works } from "@/lib/data";
 import { notFound } from "next/navigation";
 import WorkDetail from "@/components/works/WorkDetail";
+import { WORKS } from "@/lib/data";
 
 export async function generateStaticParams() {
-  return works.map((work) => ({ slug: work.slug }));
+  return WORKS.map((work) => ({ slug: work.slug }));
 }
 
 export default async function WorkDetailPage({
@@ -12,10 +12,10 @@ export default async function WorkDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const work = works.find((w) => w.slug === slug);
+  const work = WORKS.find((w) => w.slug === slug);
   if (!work) notFound();
 
-  const nextWorks = works.filter((w) => w.slug !== slug).slice(0, 3);
+  const nextWorks = WORKS.filter((w) => w.slug !== slug).slice(0, 3);
 
   return <WorkDetail work={work} nextWorks={nextWorks} />;
 }

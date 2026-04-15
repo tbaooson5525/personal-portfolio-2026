@@ -17,7 +17,7 @@ export default function HomePage() {
     <div ref={containerRef}>
       <HeroSection scrollYProgress={scrollYProgress} />
       <WorkSection />
-      <ServiceSection />
+      {/* <ServiceSection /> */}
       <AboutSection />
     </div>
   );

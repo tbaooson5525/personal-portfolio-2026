@@ -1,5 +1,5 @@
 "use client";
-import { picsumUrl, services } from "@/lib/data";
+import { picsumUrl, services } from "@/lib/data1";
 import SectionTitle from "../common/SectionTitle";
 import SectionWrapper from "../common/SectionWrapper";
 import ServiceHome from "@/components/framer/service-home-component";

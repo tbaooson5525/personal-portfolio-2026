@@ -2,16 +2,17 @@
 import { INTRO_ANIMATION } from "@/lib/animation";
 import { useRef } from "react";
 import { motion, AnimatePresence, useInView } from "unframer";
-import { archiveItems, picsumUrl } from "@/lib/data";
 import ArchiveItem from "@/components/framer/archive-item-component";
 import SectionTitle from "@/components/common/SectionTitle";
 import SectionWrapper from "@/components/common/SectionWrapper";
 import { useLightbox } from "@/lib/hooks";
 import Lightbox from "@/components/archives/LightBox";
+import { WORKS } from "@/lib/data";
 
 export default function ArchivesPage() {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true });
+  const archiveItems = WORKS.filter((w) => w.category === "Personal Project");
   const total = archiveItems.length;
   const { isOpen, index, openAt, close, prev, next } = useLightbox(total);
 
@@ -34,12 +35,12 @@ export default function ArchivesPage() {
                 isInView ? INTRO_ANIMATION.animate : INTRO_ANIMATION.initial
               }
               transition={{ duration: 1.4, delay: 0.1 + i * 0.2 }}
-              key={item.id}
+              key={item.slug}
             >
               <ArchiveItem.Responsive
                 title={item.title}
                 image={{
-                  src: picsumUrl(item.imageId, 400, 500),
+                  src: item.images[0],
                   alt: item.title,
                 }}
                 videoVisible={false}

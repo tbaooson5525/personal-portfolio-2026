@@ -1,8 +1,8 @@
-import { archiveItems, picsumUrl } from "@/lib/data";
+import { Work } from "@/lib/data";
 import { motion } from "unframer";
 
 interface LightboxProps {
-  items: typeof archiveItems;
+  items: Work[];
   index: number;
   onClose: () => void;
   onPrev: () => void;
@@ -50,7 +50,7 @@ export default function Lightbox({
 
       {/* Image + caption */}
       <motion.div
-        key={current.id}
+        key={current.slug}
         className='flex flex-col items-center gap-3 px-20'
         initial={{ opacity: 0, scale: 0.96 }}
         animate={{ opacity: 1, scale: 1 }}
@@ -59,7 +59,7 @@ export default function Lightbox({
         onClick={(e) => e.stopPropagation()}
       >
         <img
-          src={picsumUrl(current.imageId, 800, 1000)}
+          src={current.images[0]}
           alt={current.title}
           className='max-h-[80vh] max-w-[80vw] w-auto h-auto object-contain'
           draggable={false}

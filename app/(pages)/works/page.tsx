@@ -1,5 +1,4 @@
 "use client";
-import { categories, picsumUrl, works } from "@/lib/data";
 import { motion, useInView } from "framer-motion";
 import { useState, useRef } from "react";
 import Tab from "@/components/framer/tab";
@@ -7,13 +6,16 @@ import WorkCard from "@/components/framer/work-card-component";
 import SectionTitle from "@/components/common/SectionTitle";
 import SectionWrapper from "@/components/common/SectionWrapper";
 import { INTRO_ANIMATION } from "@/lib/animation";
+import { WORK_CATEGORIES, WORKS } from "@/lib/data";
 
 export default function WorksPage() {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref);
   const [activeTab, setActiveTab] = useState("All Works");
-  const filtered = works.filter((w) =>
-    activeTab === "All Works" ? true : w.category === activeTab.toLowerCase(),
+  const filtered = WORKS.filter(
+    (w) =>
+      w.category !== "Personal Project" &&
+      (activeTab === "All Works" ? true : w.category === activeTab),
   );
 
   return (
@@ -26,14 +28,16 @@ export default function WorksPage() {
 
       {/* Tab filters */}
       <div className='flex flex-wrap gap-5 items-center'>
-        {categories.map((cat) => (
-          <Tab
-            key={cat}
-            title={cat}
-            variant={activeTab == cat ? "Active" : "Inactive"}
-            click={() => setActiveTab(cat)}
-          />
-        ))}
+        {WORK_CATEGORIES.filter((cat) => cat !== "Personal Project").map(
+          (cat) => (
+            <Tab
+              key={cat}
+              title={cat}
+              variant={activeTab == cat ? "Active" : "Inactive"}
+              click={() => setActiveTab(cat)}
+            />
+          ),
+        )}
       </div>
 
       <div
@@ -51,11 +55,11 @@ export default function WorksPage() {
           >
             <WorkCard.Responsive
               title={work.title}
-              subtitle={work.subtitle}
+              subtitle={work.description}
               subtitleVisible={true}
               link={`/works/${work.slug}`}
               thumbnailImage={{
-                src: picsumUrl(work.imageId, 800, 600),
+                src: work.images[0],
                 alt: work.title,
               }}
               videoVisible={false}

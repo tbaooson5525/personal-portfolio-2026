@@ -1,6 +1,8 @@
 "use client";
 import { useTransform, motion, useMotionTemplate, MotionValue } from "unframer";
 import ImageMouseTrail from "./MouseTrail";
+import { INTRO_ANIMATION } from "@/lib/animation";
+import { INFORMATION } from "@/lib/data";
 
 const TRAIL_IMAGES = [
   "https://images.unsplash.com/photo-1709949908058-a08659bfa922?q=80&w=1200&auto=format",
@@ -14,25 +16,11 @@ const TRAIL_IMAGES = [
   "https://images.unsplash.com/photo-1508873881324-c92a3fc536ba?q=80&w=1200&auto=format",
 ];
 
-const INTRO: Record<string, object> = {
-  initial: {
-    opacity: 0.001,
-    filter: "blur(10px)",
-    transform: "matrix(0.95, 0, 0, 0.95, 0, 10)",
-  },
-  animate: {
-    opacity: 1,
-    filter: "blur(0px)",
-    transform: "matrix(0.95, 0, 0, 0.95, 0, 10)",
-  },
-};
-
-const words = [
-  { text: "Bao\u00a0", delay: 0.6 },
-  { text: "Son\u00a0", delay: 0.7 },
-  { text: "Tran", delay: 0.8 },
-];
-
+const parts = INFORMATION.name.split(/\s+/);
+const name = parts.map((word, i) => ({
+  text: i < parts.length - 1 ? word + "\u00a0" : word,
+  delay: 0.6 + i * 0.1,
+}));
 export default function HeroSection({
   scrollYProgress,
 }: {
@@ -56,10 +44,10 @@ export default function HeroSection({
           style={{ filter, scale, transformOrigin: "center center" }}
         >
           <h1 className='font-medium [font-size:var(--big-text-size)] leading-none tracking-(--letter-spacing-tight) uppercase text-center text-(--text-primary) w-full'>
-            {words.map(({ text, delay }) => (
+            {name.map(({ text, delay }) => (
               <motion.span
                 key={text}
-                {...INTRO}
+                {...INTRO_ANIMATION}
                 transition={{ duration: 1.8, delay }}
               >
                 {text}
@@ -68,10 +56,10 @@ export default function HeroSection({
           </h1>
           <motion.p
             className='[font-size:var(--body-uppercase-size)] leading-[120%] tracking-(--letter-spacing-body) uppercase text-center text-(--text-secondary) w-full'
-            {...INTRO}
+            {...INTRO_ANIMATION}
             transition={{ duration: 1.8, delay: 0.9 }}
           >
-            Software Engineer from Ho Chi Minh City
+            {INFORMATION.title[0]} from {INFORMATION.location.city}
           </motion.p>
         </motion.div>
       </ImageMouseTrail>

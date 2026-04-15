@@ -1,9 +1,9 @@
-import { picsumUrl } from "@/lib/data";
 import SectionTitle from "../common/SectionTitle";
 import SectionWrapper from "../common/SectionWrapper";
 import { INTRO_ANIMATION } from "@/lib/animation";
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
+import { INFORMATION } from "@/lib/data";
 
 type AboutItem =
   | {
@@ -21,28 +21,27 @@ const ABOUT_ITEMS: AboutItem[] = [
   {
     label: "What I do",
     type: "text",
-    content:
-      "I help brands find clarity and express it through strong, thoughtful design.",
+    content: "I do dây điện.",
   },
   {
     label: "My background",
     type: "text",
     content:
-      "Originally from CDMX, I've been designing identities for 7+ years...",
+      "12 years of experience sleeping at school then receive full scholarship from university <3. Ez gem",
   },
   {
     label: "My approach",
     type: "text",
-    content: "I believe good design starts with empathy...",
+    content: "Jack-of-all trades, master of none.",
   },
   {
     label: "Career",
     type: "list",
     content: [
-      "(2017 - 2019) Junior Designer at Estudio 74",
-      "(2019 - 2021) Brand Designer at Casa Taller",
-      "(2021 – 2023) Lead Designer at Forma.mx",
-      "(2023 – now) Independent Brand Designer",
+      "(2001 - 2016) Children at HCMC",
+      "(2016 - 2019) -Children at HCMC",
+      "(2019 – 2024) Student at International University - VNU HCMC",
+      "(2024 – now) Frontend Developer at Vietnam Blockchain Corporation (VBC)",
     ],
   },
 ];
@@ -113,7 +112,7 @@ export default function AboutSection() {
           transition={{ duration: 1.8, delay: 1.3 }}
         >
           <img
-            src={picsumUrl("portrait-01", 400, 500)}
+            src={INFORMATION.images[0]}
             alt='Bao Son Tran'
             className='w-full h-auto object-cover'
           />
