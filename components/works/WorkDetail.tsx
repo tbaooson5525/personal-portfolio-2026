@@ -11,7 +11,6 @@ export default function WorkDetail({
   work: Work;
   nextWorks: Work[];
 }) {
-  console.log(work);
   return (
     <div className='w-full bg-bg'>
       {/* ── SECTION HERO ── */}
@@ -80,7 +79,7 @@ export default function WorkDetail({
                   Info
                 </span>
                 {work.responsibilities.map((s) => (
-                  <p className='text-body max-w-135'>{s}</p>
+                  <p key={s} className='text-body max-w-135'>{s}</p>
                 ))}
               </div>
               <UnderlineLink.Responsive

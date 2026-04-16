@@ -1,4 +1,3 @@
-//@ts-nocheck
 "use client";
 import { cn } from "@/lib/utils";
 import { createRef, ReactNode, useRef } from "react";
@@ -20,7 +19,7 @@ export default function ImageMouseTrail({
   distance = 20,
   fadeAnimation = false,
 }: ImageMouseTrailProps) {
-  const containerRef = useRef(null);
+  const containerRef = useRef<HTMLDivElement>(null);
   const refs = useRef(items.map(() => createRef<HTMLImageElement>()));
   const currentZIndexRef = useRef(1);
 
@@ -29,6 +28,7 @@ export default function ImageMouseTrail({
 
   const activate = (image: HTMLImageElement, x: number, y: number) => {
     const containerRect = containerRef.current?.getBoundingClientRect();
+    if (!containerRect) return;
     const relativeX = x - containerRect.left;
     const relativeY = y - containerRect.top;
     image.style.left = `${relativeX}px`;
@@ -49,14 +49,14 @@ export default function ImageMouseTrail({
     last = { x, y };
   };
 
-  const distanceFromLast = (x, y) => {
+  const distanceFromLast = (x: number, y: number) => {
     return Math.hypot(x - last.x, y - last.y);
   };
-  const deactivate = (image) => {
+  const deactivate = (image: HTMLImageElement) => {
     image.dataset.status = "inactive";
   };
 
-  const handleOnMove = (e) => {
+  const handleOnMove = (e: { clientX: number; clientY: number }) => {
     if (distanceFromLast(e.clientX, e.clientY) > window.innerWidth / distance) {
       const lead = refs.current[globalIndex % refs.current.length].current;
 
